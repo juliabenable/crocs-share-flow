@@ -769,7 +769,7 @@ const V = {
       <div class="box"><small>Every sale${S.sales ? `<em class="got">Earned $${(S.sales * 5.5).toFixed(2)}</em>` : ''}</small><b>10% of every order</b><span>You earn 10% of the whole order, whatever they buy at Crocs, not only the pair you shared. A $54.99 order pays you $5.50. Every order through your links counts, through Jan 15.</span></div>
       <div class="box"><small>One winner<em class="dl">${S.end ? 'Ended Jan 15' : '43 days left'}</em></small><b>${S.end === 'won' ? 'You won the $500' : S.end === 'lost' ? 'The $500 has a winner' : '$500 for the top creator'}</b><span>${S.end === 'won' ? 'You had the most sales through your links by Jan 15. The $500 is on top of your bonus and your 10%.' : S.end === 'lost' ? 'The creator with the most sales through their links by Jan 15 won the $500. Everything you earned from your own sales is still yours.' : 'The creator with the most sales through their links by Jan 15 wins $500. You need at least 5 sales to win. It is a small group, under 50 creators. Names stay hidden, so you only see where you stand.'}</span>
         ${board(3)}</div>
-      <div class="gtk"><b>Good to know</b><span>Sales and commissions can take several business days to show up here.</span><span>If an order is returned, its 10% is removed. If it was your first sale, the $50 bonus is removed too.</span></div>
+      <div class="gtk"><b>Good to know</b><span>Sales and commissions can take several business days to show up here.</span><span>If an order is returned, you lose the commission on it. If it was your first sale, you lose the $50 bonus too.</span></div>
       <button class="trm" data-terms>See terms</button>
     </div></div><div class="sfoot"><button class="cta" style="background:#fff;color:#1c1c1c" data-go="hub">Got it</button></div><div class="home"></div>` }),
   text: () => stepScreen('text'), group: () => stepScreen('group'), mail: () => stepScreen('mail'), story: () => stepScreen('story'),
@@ -788,7 +788,7 @@ const TERMS = [
   ['When does it run?', 'Through January 15, 2027, 11:59pm Pacific.'],
   ['What counts as a sale?', 'An order through one of your links that the affiliate partner reports to us. We count what they report.'],
   ['What do I earn?', '10% of the price of the products in every order, before tax and shipping. $50 for your first sale, paid once. $500 for the one creator with the most sales at the end. To win, you need at least 5 sales. On a tie, the higher total order value wins.'],
-  ['What if an order is returned or cancelled?', 'Its 10% is removed and it no longer counts as a sale. If it was your first sale, the $50 bonus is removed too.'],
+  ['What if an order is returned or cancelled?', 'You lose the commission on it and it no longer counts as a sale. If it was your first sale, you lose the $50 bonus too.'],
   ['When is the winner final?', 'We confirm the $500 winner by January 31, 2027, once late orders and returns are in.'],
 ];
 const termsSheet = () => `<button class="scrim" data-terms aria-label="Close terms"></button><div class="sheet tms"><span class="grab"></span><h3 class="disp">Terms</h3><p class="ld">Crocs Collab, through Jan 15, 2027. These add to the Benable Terms of Use.</p><div class="tsc">${TERMS.map(([q, a]) => `<div class="tq"><b>${q}</b><p>${a}</p></div>`).join('')}</div><button class="ok" data-terms>Got it</button></div>`;
