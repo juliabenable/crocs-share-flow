@@ -652,7 +652,7 @@ const podium = () => {
   const sl = me === 1 ? '1 sale' : me + ' sales';
   const t = S.end === 'won' ? [`You won the $500`, `${sl}, the most of any creator. The $500 can take several business days to reach your Benable balance.`]
     : S.end === 'lost' ? [r < 3 ? `You finished ${ORD[r]}` : `You finished with ${sl}`, `The top creator had ${lead} sales.${me ? ` Your $${EARN().toFixed(2)} in bonus and commission is yours to keep.` : ''}`]
-    : r > 2 ? [`You: ${sl}`, `${top[2].n - me} more to reach the top 3`] : r === 0 ? [`You're in 1st place`, me * 54.99 >= 250 ? `${sl}. Hold it until Jan 15 to win the $500.` : `${sl}. Reach $250 in orders and hold 1st until Jan 15 to win the $500.`] : [`You're in ${ORD[r]} place`, `${sl}. ${all[r - 1].n - me + 1} more to take ${ORD[r - 1]}.`];
+    : r > 2 ? [`You: ${sl}`, `${top[2].n - me} more to reach the top 3`] : r === 0 ? [`You're in 1st place`, me >= 5 ? `${sl}. Hold it until Jan 15 to win the $500.` : `${sl}. Reach 5 sales and hold 1st until Jan 15 to win the $500.`] : [`You're in ${ORD[r]} place`, `${sl}. ${all[r - 1].n - me + 1} more to take ${ORD[r - 1]}.`];
   return `<div class="brd"><div class="pd">${col(top[1], 1)}${col(top[0], 0)}${col(top[2], 2)}</div><div class="yr${r < 3 ? ' in' : ''}">${fa('S')}<p><b>${t[0]}</b><small>${t[1]}</small></p></div></div>`;
 };
 const board = (n) => S.board === 'rows'
@@ -767,7 +767,7 @@ const V = {
       <h2 class="ttl disp">Three ways<br>it pays</h2>
       <div class="box"><small>Once${S.sales ? '<em class="got">Earned $50.00</em>' : ''}</small><b>$50 for your first sale</b><span>The first time anyone buys through one of your links, you get a $50 bonus. It is paid once, on top of your 10%, and it goes to your Benable balance.</span></div>
       <div class="box"><small>Every sale${S.sales ? `<em class="got">Earned $${(S.sales * 5.5).toFixed(2)}</em>` : ''}</small><b>10% of every order</b><span>You earn 10% of the whole order, whatever they buy at Crocs, not only the pair you shared. A $54.99 order pays you $5.50. Every order through your links counts, through Jan 15.</span></div>
-      <div class="box"><small>One winner<em class="dl">${S.end ? 'Ended Jan 15' : '43 days left'}</em></small><b>${S.end === 'won' ? 'You won the $500' : S.end === 'lost' ? 'The $500 has a winner' : '$500 for the top creator'}</b><span>${S.end === 'won' ? 'You had the most sales through your links by Jan 15. The $500 is on top of your bonus and your 10%.' : S.end === 'lost' ? 'The creator with the most sales through their links by Jan 15 won the $500. Everything you earned from your own sales is still yours.' : 'The creator with the most sales through their links by Jan 15 wins $500. You need at least $250 in orders through your links to win. It is a small group, under 50 creators. Names stay hidden, so you only see where you stand.'}</span>
+      <div class="box"><small>One winner<em class="dl">${S.end ? 'Ended Jan 15' : '43 days left'}</em></small><b>${S.end === 'won' ? 'You won the $500' : S.end === 'lost' ? 'The $500 has a winner' : '$500 for the top creator'}</b><span>${S.end === 'won' ? 'You had the most sales through your links by Jan 15. The $500 is on top of your bonus and your 10%.' : S.end === 'lost' ? 'The creator with the most sales through their links by Jan 15 won the $500. Everything you earned from your own sales is still yours.' : 'The creator with the most sales through their links by Jan 15 wins $500. You need at least 5 sales to win. It is a small group, under 50 creators. Names stay hidden, so you only see where you stand.'}</span>
         ${board(3)}</div>
       <div class="gtk"><b>Good to know</b><span>Sales and commissions can take several business days to show up here.</span><span>If an order is returned, its 10% is removed. If it was your first sale, the $50 bonus is removed too.</span></div>
       <button class="trm" data-terms>See terms</button>
@@ -787,7 +787,7 @@ const TERMS = [
   ['Who can take part?', 'Creators Benable invited to the Crocs collab.'],
   ['When does it run?', 'Through January 15, 2027, 11:59pm Pacific.'],
   ['What counts as a sale?', 'An order through one of your links that the affiliate partner reports to us. We count what they report.'],
-  ['What do I earn?', '10% of the price of the products in every order, before tax and shipping. $50 for your first sale, paid once. $500 for the one creator with the most sales at the end. To win, you need at least $250 in orders through your links. On a tie, the higher total order value wins.'],
+  ['What do I earn?', '10% of the price of the products in every order, before tax and shipping. $50 for your first sale, paid once. $500 for the one creator with the most sales at the end. To win, you need at least 5 sales. On a tie, the higher total order value wins.'],
   ['What if an order is returned or cancelled?', 'Its 10% is removed and it no longer counts as a sale. If it was your first sale, the $50 bonus is removed too.'],
   ['When is the winner final?', 'We confirm the $500 winner by January 31, 2027, once late orders and returns are in.'],
 ];
